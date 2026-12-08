@@ -1,0 +1,373 @@
+* {
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  direction: rtl;
+  color: #0f172a;
+}
+
+#layout-container {
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+}
+
+#map-wrapper {
+  position: relative;
+  flex: 1;
+  height: 100%;
+}
+
+#map {
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* Search Bar (positioned on the right for RTL, away from Leaflet's left zoom controls) */
+#search-container {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  z-index: 1000;
+  width: 270px;
+}
+
+#search-input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 2px solid #0f172a;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  font-size: 14px;
+  text-align: right;
+}
+
+#search-input:focus {
+  outline: 3px solid #E69F00;
+  border-color: #0072B2;
+}
+
+#search-results {
+  list-style: none;
+  margin: 4px 0 0 0;
+  padding: 0;
+  background: #ffffff;
+  border: 2px solid #0f172a;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+#search-results:empty {
+  display: none;
+}
+
+#search-results li {
+  padding: 10px 14px;
+  cursor: pointer;
+  border-bottom: 1px solid #cbd5e1;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+#search-results li:hover {
+  background-color: #e0f2fe;
+  color: #005587;
+}
+
+/* Side Bar */
+#side-bar {
+  width: 430px;
+  max-width: 45vw;
+  height: 100vh;
+  background: #ffffff;
+  border-right: 2px solid #cbd5e1;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.12);
+  padding: 25px;
+  position: relative;
+  overflow-y: auto;
+  overflow-x: hidden;
+  transition: width 0.3s ease, padding 0.3s ease, border 0.3s ease;
+}
+
+#side-bar.closed {
+  width: 0;
+  padding-left: 0;
+  padding-right: 0;
+  border-right: none;
+}
+
+#side-bar.closed #sidebar-content {
+  display: none;
+}
+
+#close-btn {
+  position: absolute;
+  top: 12px;
+  left: 15px;
+  background: #f1f5f9;
+  border: 2px solid #64748b;
+  border-radius: 6px;
+  width: 34px;
+  height: 34px;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  color: #0f172a;
+}
+
+#close-btn:hover {
+  background: #e2e8f0;
+}
+
+#place-name {
+  margin-top: 10px;
+  margin-bottom: 6px;
+  font-size: 22px;
+  color: #0f172a;
+  padding-left: 40px;
+}
+
+/* Overall Place Rating (High-contrast Gold/Amber) */
+#place-rating {
+  font-size: 22px;
+  color: #B45309;
+  font-weight: bold;
+  margin-bottom: 16px;
+}
+
+#avg-score {
+  color: #334155;
+  font-size: 14px;
+  margin-right: 6px;
+}
+
+/* Buttons & Form (Colorblind-Safe Blue & Amber/Indigo) */
+#toggle-review-btn {
+  width: 100%;
+  padding: 11px 14px;
+  background-color: #0072B2;
+  color: #ffffff;
+  border: 2px solid #004c77;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#toggle-review-btn:hover {
+  background-color: #005a8d;
+}
+
+#review-form {
+  margin-top: 15px;
+  padding: 16px;
+  background: #f8fafc;
+  border: 2px solid #94a3b8;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+#review-form.hidden {
+  display: none;
+}
+
+/* Interactive Star Picker */
+#star-picker {
+  display: flex;
+  gap: 6px;
+  font-size: 30px;
+  cursor: pointer;
+  user-select: none;
+}
+
+#star-picker .star {
+  color: #94a3b8;
+  transition: color 0.15s ease, transform 0.1s ease;
+}
+
+#star-picker .star.active,
+#star-picker .star.hovered {
+  color: #D97706;
+  transform: scale(1.08);
+}
+
+.checkbox-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.group-label {
+  margin: 0 0 4px 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.checkbox-group label {
+  font-size: 14px;
+  color: #0f172a;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.checkbox-group input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: #0072B2;
+}
+
+#review-text {
+  width: 100%;
+  padding: 10px;
+  border: 2px solid #64748b;
+  border-radius: 6px;
+  font-size: 14px;
+  resize: vertical;
+  text-align: right;
+}
+
+#review-text:focus {
+  outline: 3px solid #E69F00;
+  border-color: #0072B2;
+}
+
+#submit-review-btn {
+  padding: 11px;
+  background-color: #005587;
+  color: #ffffff;
+  border: 2px solid #003859;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#submit-review-btn:hover {
+  background-color: #003f66;
+}
+
+hr {
+  border: 0;
+  border-top: 2px solid #e2e8f0;
+  margin: 20px 0;
+}
+
+/* Review Cards */
+.review-card {
+  background: #f8fafc;
+  border: 2px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 14px;
+  margin-bottom: 12px;
+}
+
+.review-stars {
+  color: #B45309;
+  font-size: 17px;
+  margin-bottom: 8px;
+  letter-spacing: 2px;
+}
+
+.tags-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.disability-tag {
+  background: #e0f2fe;
+  color: #004c77;
+  border: 1.5px solid #0072B2;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.review-body {
+  margin: 0 0 12px 0;
+  font-size: 14px;
+  color: #0f172a;
+  line-height: 1.5;
+}
+
+/* Helpful / Not Helpful & Delete Buttons (Blue vs Vermilion + Icons/Shapes) */
+.vote-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.vote-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  font-size: 13px;
+  font-weight: 600;
+  background: #ffffff;
+  border: 2px solid #64748b;
+  border-radius: 6px;
+  cursor: pointer;
+  color: #0f172a;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.vote-btn:hover:not(:disabled) {
+  background: #f1f5f9;
+  border-color: #0f172a;
+}
+
+/* Helpful Active: Okabe-Ito Blue */
+.vote-btn.voted-like {
+  background: #dbeafe;
+  border-color: #0072B2;
+  color: #004c77;
+  font-weight: 700;
+}
+
+/* Not Helpful Active: Okabe-Ito Vermilion Orange */
+.vote-btn.voted-dislike {
+  background: #ffedd5;
+  border-color: #D55E00;
+  color: #9a3412;
+  font-weight: 700;
+}
+
+.vote-btn:disabled {
+  cursor: default;
+}
+
+/* Delete Button: Vermilion Outline + Icon */
+.delete-btn {
+  margin-right: auto;
+  padding: 5px 11px;
+  font-size: 13px;
+  font-weight: 700;
+  background: #ffffff;
+  border: 2px solid #D55E00;
+  border-radius: 6px;
+  color: #9a3412;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.delete-btn:hover {
+  background: #ffedd5;
+}

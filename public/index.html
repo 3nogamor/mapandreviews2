@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>מפת נגישות ישראל - ביקורות</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div id="layout-container">
+    <!-- Map Section -->
+    <div id="map-wrapper">
+      <div id="search-container">
+        <input type="text" id="search-input" placeholder="חיפוש מקומות זמינים..." autocomplete="off" />
+        <ul id="search-results"></ul>
+      </div>
+      <div id="map"></div>
+    </div>
+
+    <!-- Side Bar -->
+    <aside id="side-bar" class="closed">
+      <button id="close-btn" aria-label="סגור תפריט">&times;</button>
+      
+      <div id="sidebar-content">
+        <h2 id="place-name"></h2>
+
+        <!-- Average Rating Display -->
+        <div id="place-rating">
+          <span id="avg-stars">☆☆☆☆☆</span>
+          <span id="avg-score">(0.0)</span>
+        </div>
+
+        <!-- Toggle Button -->
+        <button id="toggle-review-btn" type="button">+ הוספת ביקורת</button>
+
+        <!-- Hidden Review Form -->
+        <form id="review-form" class="hidden">
+          <!-- Interactive Star Picker -->
+          <div>
+            <p class="group-label">דירוג כוכבים (חובה):</p>
+            <div id="star-picker" aria-label="דירוג כוכבים">
+              <span class="star" data-value="1">★</span>
+              <span class="star" data-value="2">★</span>
+              <span class="star" data-value="3">★</span>
+              <span class="star" data-value="4">★</span>
+              <span class="star" data-value="5">★</span>
+            </div>
+            <input type="hidden" id="rating-value" value="0" />
+          </div>
+
+          <!-- Disabilities Checkboxes -->
+          <div class="checkbox-group">
+            <p class="group-label">סוגי נגישות רלוונטיים (אופציונלי):</p>
+            <label><input type="checkbox" name="disability" value="ניידות / כיסא גלגלים"> ניידות / כיסא גלגלים</label>
+            <label><input type="checkbox" name="disability" value="לקות ראייה"> לקות ראייה</label>
+            <label><input type="checkbox" name="disability" value="לקות שמיעה"> לקות שמיעה</label>
+            <label><input type="checkbox" name="disability" value="ויסות חושי / נוירודיברגנטיות"> ויסות חושי / נוירודיברגנטיות</label>
+            <label><input type="checkbox" name="disability" value="קוגניטיבי"> קוגניטיבי</label>
+          </div>
+
+          <textarea id="review-text" rows="4" placeholder="כתבו כאן את חוות דעתכם על הנגישות במקום..." required></textarea>
+          <button type="submit" id="submit-review-btn">שליחת ביקורת</button>
+        </form>
+
+        <hr>
+
+        <!-- Reviews Display -->
+        <h3>ביקורות (<span id="review-count">0</span>)</h3>
+        <div id="reviews-list"></div>
+      </div>
+    </aside>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="script.js"></script>
+
+</body>
+</html>
