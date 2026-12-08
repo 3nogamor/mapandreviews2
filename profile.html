@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>איש נגיש</title>
+    <link rel="icon" type="image/png" href="logo icon (1).png">
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=home,map,person,tune,search" />
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+        <h1>איש נגיש</h1>
+        <nav>
+            <a class="home nav " href="index.html" ><span class="material-symbols-outlined">home</span>בית </a>
+            <a class="map nav" href="map.html"><span class="material-symbols-outlined">map</span>מפה</a>
+            <a class="search nav " href="search.html"><span class="material-symbols-outlined">tune</span>חיפוש לפי מוגבלויות</a>
+            <a class="acount nav active" href="profile.html"><span class="material-symbols-outlined">person</span>פרופיל</a>
+
+            <button class="proflie" id="profile"><span class="material-symbols-outlined">person</span></button>
+        </nav>
+    </header>
+
+     <main>
+        <div class="profile-container">
+
+    <div class="profile-card" id="authCard">
+
+        <div class="profile-icon">
+            <span class="material-symbols-outlined">person</span>
+        </div>
+
+        <h2 id="formTitle">ברוכה הבאה!</h2>
+        <p class="profile-description" id="formDescription">
+            התחברי לחשבון שלך או צרי חשבון חדש
+        </p>
+
+        <div class="auth-buttons">
+            <button class="auth-tab active" id="loginTab">
+                התחברות
+            </button>
+            <button class="auth-tab" id="signupTab">
+                הרשמה
+            </button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="loginForm">
+
+            <label for="loginEmail">כתובת אימייל</label>
+            <input type="email" id="loginEmail"
+                   placeholder="הכניסי אימייל" required>
+
+            <label for="loginPassword">סיסמה</label>
+            <input type="password" id="loginPassword"
+                   placeholder="הכניסי סיסמה" required>
+
+            <button type="submit" class="main-button">
+                התחברות
+            </button>
+
+        </form>
+
+        <!-- Sign Up Form -->
+        <form id="signupForm" class="hidden">
+
+            <label for="signupName">שם מלא</label>
+            <input type="text" id="signupName"
+                   placeholder="הכניסי את שמך" required>
+
+            <label for="signupEmail">כתובת אימייל</label>
+            <input type="email" id="signupEmail"
+                   placeholder="הכניסי אימייל" required>
+
+            <label for="signupPassword">סיסמה</label>
+            <input type="password" id="signupPassword"
+                   placeholder="בחרי סיסמה" minlength="8" required>
+
+            <button type="submit" class="main-button">
+                יצירת חשבון
+            </button>
+
+        </form>
+
+        <p id="authMessage"></p>
+
+    </div>
+
+    <!-- Connected User -->
+    <div class="profile-card hidden" id="userProfile">
+
+        <div class="profile-icon">
+            <span class="material-symbols-outlined">person</span>
+        </div>
+
+        <h2>שלום, <span id="userName"></span>!</h2>
+
+        <p class="profile-description">
+            שמחות לראות אותך באתר איש נגיש 💙
+        </p>
+
+        <p id="userEmail"></p>
+
+        <button class="logout-button" id="logoutButton">
+            <span class="material-symbols-outlined">
+                logout
+            </span>
+            התנתקות
+        </button>
+
+    </div>
+
+</div>
+     </main>
+
+</body>

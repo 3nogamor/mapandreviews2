@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>איש נגיש</title>
+    <link rel="icon" type="image/png" href="logo icon (1).png">
+
+    <!-- אייקונים של גוגל -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=home,map,person,tune,search" />
+    
+    <!-- עיצוב חובה של המפה (Leaflet) -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <!-- קובץ העיצוב שלך (וודאי שכללת בו גם את העיצובים מהקובץ שלה עבור המפה והתפריט הצידי) -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>איש נגיש</h1>
+        <nav>
+            <a class="home nav" href="index.html"><span class="material-symbols-outlined">home</span>בית</a>
+            <a class="map nav active" href="map.html"><span class="material-symbols-outlined">map</span>מפה</a>
+            <a class="search nav" href="search.html"><span class="material-symbols-outlined">tune</span>חיפוש לפי מוגבלויות</a>
+            <a class="acount nav" href="profile.html"><span class="material-symbols-outlined">person</span>פרופיל</a>
+
+            <button class="proflie" id="profile"><span class="material-symbols-outlined">person</span></button>
+        </nav>
+    </header>
+
+    <main>
+        <div id="layout-container">
+            <!-- אזור המפה והחיפוש -->
+            <div id="map-wrapper">
+                <!-- שורת החיפוש שלך מאוחדת עם המזהים (id) שהקוד שלה צריך -->
+                <div id="search-container" class="search-location">
+                    <div class="search-bar">
+                        <span class="material-symbols-outlined">search</span>
+                        <input type="text" id="search-input" placeholder="מסעדה, בית קפה, פארק, מוזיאון..." autocomplete="off" />
+                    </div>
+                    <ul id="search-results"></ul>
+                </div>
+
+                <!-- כאן המפה תיטען -->
+                <div id="map"></div>
+            </div>
+
+            <!-- תפריט צידי לביקורות (Side Bar) -->
+            <aside id="side-bar" class="closed">
+                <button id="close-btn" aria-label="סגור תפריט">&times;</button>
+                
+                <div id="sidebar-content">
+                    <h2 id="place-name"></h2>
+
+                    <!-- תצוגת דירוג ממוצע -->
+                    <div id="place-rating">
+                        <span id="avg-stars">☆☆☆☆☆</span>
+                        <span id="avg-score">(0.0)</span>
+                    </div>
+
+                    <!-- כפתור פתיחת טופס ביקורת -->
+                    <button id="toggle-review-btn" type="button">+ הוספת ביקורת</button>
+
+                    <!-- טופס הוספת ביקורת -->
+                    <form id="review-form" class="hidden">
+                        <div>
+                            <p class="group-label">דירוג כוכבים (חובה):</p>
+                            <div id="star-picker" aria-label="דירוג כוכבים">
+                                <span class="star" data-value="1">★</span>
+                                <span class="star" data-value="2">★</span>
+                                <span class="star" data-value="3">★</span>
+                                <span class="star" data-value="4">★</span>
+                                <span class="star" data-value="5">★</span>
+                            </div>
+                            <input type="hidden" id="rating-value" value="0" />
+                        </div>
+
+                        <div class="checkbox-group">
+                            <p class="group-label">סוגי נגישות רלוונטיים (אופציונלי):</p>
+                            <label><input type="checkbox" name="disability" value="ניידות / כיסא גלגלים"> ניידות / כיסא גלגלים</label>
+                            <label><input type="checkbox" name="disability" value="לקות ראייה"> לקות ראייה</label>
+                            <label><input type="checkbox" name="disability" value="לקות שמיעה"> לקות שמיעה</label>
+                            <label><input type="checkbox" name="disability" value="ויסות חושי / נוירודיברגנטיות"> ויסות חושי / נוירודיברגנטיות</label>
+                            <label><input type="checkbox" name="disability" value="קוגניטיבי"> קוגניטיבי</label>
+                        </div>
+
+                        <textarea id="review-text" rows="4" placeholder="כתבו כאן את חוות דעתכם על הנגישות במקום..." required></textarea>
+                        <button type="submit" id="submit-review-btn">שליחת ביקורת</button>
+                    </form>
+
+                    <hr>
+
+                    <!-- רשימת ביקורות -->
+                    <h3>ביקורות (<span id="review-count">0</span>)</h3>
+                    <div id="reviews-list"></div>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <!-- סקריפטים: קודם הספרייה של המפה ורק אז ה-script.js שלה -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

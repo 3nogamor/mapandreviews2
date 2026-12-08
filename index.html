@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>איש נגיש</title>
+    <link rel="icon" type="image/png" href="logo icon (1).png">
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=home,map,person,tune,search" />
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+        <img src="logo.png" alt="איש נגיש" style="height: 44px;">
+        <nav>
+            <a class="home nav active" href="index.html" ><span class="material-symbols-outlined">home</span>בית </a>
+            <a class="map nav" href="map.html"><span class="material-symbols-outlined">map</span>מפה</a>
+            <a class="search nav" href="search.html"><span class="material-symbols-outlined">tune</span>חיפוש לפי מוגבלויות</a>
+            <a class="acount nav" href="profile.html"><span class="material-symbols-outlined">person</span>פרופיל</a>
+
+            <button class="proflie" id="profile"><span class="material-symbols-outlined">person</span></button>
+        </nav>
+    </header>
+
+     <main>
+            <h1 class="header-text1">נגישות היא דבר שונה לכל אחד ואחת.</h1>
+            <h1 class="header-text2">מצאו את המקומות שמתאימים לכם.</h1>
+            <label class="description">איש נגיש היא קהילה שבה אנשים מספרים איך מקום באמת נראה ומרגיש, כדי שתדעו למה לצפות לפני שאתם יוצאים.</label>
+     </main>
+
+     <section id="recommended-places">
+
+    <section>
+    <h2>מקומות שהקהילה ממליצה עליהם</h2>
+    <p>מקומות לפי צורך ספציפי, לא באופן כללי.</p>
+    <div class="card-wrap">
+        <button class="card cinema" type="button" onclick="location.href='lev-cinema.html'">
+            <img class="card-img" src="cinema.jpeg" alt="אולם קולנוע עם מושבים">
+            <p class="topic">בתי קולנוע</p>
+            <h3>לב סינמה</h3>
+            <p>דיזנגוף סנטר, תל אביב</p>
+            <p>4.5 ★★★★★ (2 ביקורות)</p>
+            <div class="badges">
+                <span>שמיעה 5.0★</span>
+                <span>ראייה 4.0★</span>
+                <span>כיסא גלגלים 4.0★</span>
+            </div>
+        </button>
+
+        <button class="card park" type="button" onclick="location.href='hayarkon.html'">
+            <img class="card-img" src="park.jpeg" alt="פארק הירקון">
+            <p class="topic">פארקים</p>
+            <h3>פארק הירקון</h3>
+            <p>שדרות רוקח, תל אביב</p>
+            <p>4.3 ★★★★★ (2 ביקורות)</p>
+            <div class="badges">
+                <span>שמיעה 4.0★</span>
+                <span>ראייה 4.0★</span>
+                <span>כיסא גלגלים 5.0★</span>
+            </div>
+        </button>
+
+        <button class="card mall" type="button" onclick="location.href='azrieli.html'">
+            <img class="card-img" src="Azriely.jpeg" alt="קניון עזריאלי">
+            <p class="topic">מרכזי קניות</p>
+            <h3>קניון עזריאלי</h3>
+            <p>דרך מנחם בגין 132, תל אביב</p>
+            <p>4.3 ★★★★★ (2 ביקורות)</p>
+            <div class="badges">
+                <span>שמיעה 4.0★</span>
+                <span>ראייה 4.0★</span>
+                <span>כיסא גלגלים 5.0★</span>
+            </div>
+        </button>
+
+        <button class="card cafe" type="button" onclick="location.href='cafe-lior.html'">
+            <img class="card-img" src="cafe lior.jpeg" alt="בית קפה">
+            <p class="topic">בתי קפה</p>
+            <h3>קפה ליאור</h3>
+            <p>דיזנגוף 99, תל אביב</p>
+            <p>4.0 ★★★★ (4 ביקורות)</p>
+            <div class="badges">
+                <span>שמיעה 4.0★</span>
+                <span>ראייה 4.0★</span>
+                <span>כיסא גלגלים 5.0★</span>
+            </div>
+        </button>
+
+        <button class="card musium" type="button" onclick="location.href='museum.html'">
+            <img class="card-img" src="musium.jpeg" alt="מוזיאון תל אביב לאמנות">
+            <p class="topic">מוזיאונים</p>
+            <h3>מוזיאון תל אביב לאמנות</h3>
+            <p>שאול המלך 27, תל אביב</p>
+            <p>4.3 ★★★★ (3 ביקורות)</p>
+            <div class="badges">
+                <span>שמיעה 4.0★</span>
+                <span>ראייה 4.0★</span>
+                <span>כיסא גלגלים 5.0★</span>
+            </div>
+        </button>
+
+        <button class="card theather" type="button" onclick="location.href='habima.html'">
+            <img class="card-img" src="Bima.jpg" alt="הבימה">
+            <p class="topic">תיאטרונים</p>
+            <h3>הבימה</h3>
+            <p>שדרות תרס"ט 2, תל אביב</p>
+            <p>4.3 ★★ (2 ביקורות)</p>
+            <div class="badges">
+                <span>שמיעה 4.0★</span>
+                <span>ראייה 4.0★</span>
+                <span>כיסא גלגלים 5.0★</span>
+            </div>
+        </button>
+    </div>
+</section>
+
+<!-- אזור חיפוש לפי מוגבלויות -->
+<section id="accessibility-search">
+
+    <h2>מכירים מקום שמתאים לכם?</h2>
+
+    <p>
+        בחרו מוגבלות והתחילו לחפש מקומות
+        שמתאימים לצרכים שלכם.
+    </p>
+
+    <a href="search.html">בחרו מוגבלות והתחילו לחפש ←</a>
+
+</section>
+</body>
