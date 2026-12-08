@@ -1,79 +1,134 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>מפת נגישות ישראל - ביקורות</title>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <link rel="stylesheet" href="style.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>איש נגיש</title>
+    <link rel="icon" type="image/png" href="logo icon (1).png">
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=home,map,person,tune,search" />
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 <body>
+  <header>
+        <img src="logo.png" alt="איש נגיש" style="height: 44px;">
+        <nav>
+            <a class="home nav active" href="/" ><span class="material-symbols-outlined">home</span>בית </a>
+            <a class="map nav" href="/map.html"><span class="material-symbols-outlined">map</span>מפה</a>
+            <a class="search nav" href="/search.html"><span class="material-symbols-outlined">tune</span>חיפוש לפי מוגבלויות</a>
+            <a class="acount nav" href="/profile.html"><span class="material-symbols-outlined">person</span>פרופיל</a>
 
-  <div id="layout-container">
-    <!-- Map Section -->
-    <div id="map-wrapper">
-      <div id="search-container">
-        <input type="text" id="search-input" placeholder="חיפוש מקומות זמינים..." autocomplete="off" />
-        <ul id="search-results"></ul>
-      </div>
-      <div id="map"></div>
-    </div>
+            <button class="proflie" id="profile"><span class="material-symbols-outlined">person</span></button>
+        </nav>
+    </header>
 
-    <!-- Side Bar -->
-    <aside id="side-bar" class="closed">
-      <button id="close-btn" aria-label="סגור תפריט">&times;</button>
-      
-      <div id="sidebar-content">
-        <h2 id="place-name"></h2>
+     <main>
+            <h1 class="header-text1">נגישות היא דבר שונה לכל אחד ואחת.</h1>
+            <h1 class="header-text2">מצאו את המקומות שמתאימים לכם.</h1>
+            <label class="description">איש נגיש היא קהילה שבה אנשים מספרים איך מקום באמת נראה ומרגיש, כדי שתדעו למה לצפות לפני שאתם יוצאים.</label>
+     </main>
 
-        <!-- Average Rating Display -->
-        <div id="place-rating">
-          <span id="avg-stars">☆☆☆☆☆</span>
-          <span id="avg-score">(0.0)</span>
-        </div>
+     <section id="recommended-places">
 
-        <!-- Toggle Button -->
-        <button id="toggle-review-btn" type="button">+ הוספת ביקורת</button>
-
-        <!-- Hidden Review Form -->
-        <form id="review-form" class="hidden">
-          <!-- Interactive Star Picker -->
-          <div>
-            <p class="group-label">דירוג כוכבים (חובה):</p>
-            <div id="star-picker" aria-label="דירוג כוכבים">
-              <span class="star" data-value="1">★</span>
-              <span class="star" data-value="2">★</span>
-              <span class="star" data-value="3">★</span>
-              <span class="star" data-value="4">★</span>
-              <span class="star" data-value="5">★</span>
+    <section>
+    <h2>מקומות שהקהילה ממליצה עליהם</h2>
+    <p>מקומות לפי צורך ספציפי, לא באופן כללי.</p>
+    <div class="card-wrap">
+        <button class="card cinema" type="button" onclick="location.href='/map.html?place=lev-cinema'">
+            <img class="card-img" src="cinema.jpeg" alt="אולם קולנוע עם מושבים">
+            <p class="topic">בתי קולנוע</p>
+            <h3>לב סינמה</h3>
+            <p>דיזנגוף סנטר, תל אביב</p>
+            <p>4.5 ★★★★★ (2 ביקורות)</p>
+            <div class="badges">
+                <span>שמיעה 5.0★</span>
+                <span>ראייה 4.0★</span>
+                <span>כיסא גלגלים 4.0★</span>
             </div>
-            <input type="hidden" id="rating-value" value="0" />
-          </div>
+        </button>
 
-          <!-- Disabilities Checkboxes -->
-          <div class="checkbox-group">
-            <p class="group-label">סוגי נגישות רלוונטיים (אופציונלי):</p>
-            <label><input type="checkbox" name="disability" value="ניידות / כיסא גלגלים"> ניידות / כיסא גלגלים</label>
-            <label><input type="checkbox" name="disability" value="לקות ראייה"> לקות ראייה</label>
-            <label><input type="checkbox" name="disability" value="לקות שמיעה"> לקות שמיעה</label>
-            <label><input type="checkbox" name="disability" value="ויסות חושי / נוירודיברגנטיות"> ויסות חושי / נוירודיברגנטיות</label>
-            <label><input type="checkbox" name="disability" value="קוגניטיבי"> קוגניטיבי</label>
-          </div>
+        <button class="card park" type="button" onclick="location.href='/map.html?place=yarkon-park'">
+            <img class="card-img" src="park.jpeg" alt="פארק הירקון">
+            <p class="topic">פארקים</p>
+            <h3>פארק הירקון</h3>
+            <p>שדרות רוקח, תל אביב</p>
+            <p>4.3 ★★★★★ (2 ביקורות)</p>
+            <div class="badges">
+                <span>שמיעה 4.0★</span>
+                <span>ראייה 4.0★</span>
+                <span>כיסא גלגלים 5.0★</span>
+            </div>
+        </button>
 
-          <textarea id="review-text" rows="4" placeholder="כתבו כאן את חוות דעתכם על הנגישות במקום..." required></textarea>
-          <button type="submit" id="submit-review-btn">שליחת ביקורת</button>
-        </form>
+        <button class="card mall" type="button" onclick="location.href='/map.html?place=azrieli-mall'">
+            <img class="card-img" src="Azriely.jpeg" alt="קניון עזריאלי">
+            <p class="topic">מרכזי קניות</p>
+            <h3>קניון עזריאלי</h3>
+            <p>דרך מנחם בגין 132, תל אביב</p>
+            <p>4.3 ★★★★★ (2 ביקורות)</p>
+            <div class="badges">
+                <span>שמיעה 4.0★</span>
+                <span>ראייה 4.0★</span>
+                <span>כיסא גלגלים 5.0★</span>
+            </div>
+        </button>
 
-        <hr>
+        <button class="card cafe" type="button" onclick="location.href='/map.html?place=cafe-lior'">
+            <img class="card-img" src="cafe lior.jpeg" alt="בית קפה">
+            <p class="topic">בתי קפה</p>
+            <h3>קפה ליאור</h3>
+            <p>דיזנגוף 99, תל אביב</p>
+            <p>4.0 ★★★★ (4 ביקורות)</p>
+            <div class="badges">
+                <span>שמיעה 4.0★</span>
+                <span>ראייה 4.0★</span>
+                <span>כיסא גלגלים 5.0★</span>
+            </div>
+        </button>
 
-        <!-- Reviews Display -->
-        <h3>ביקורות (<span id="review-count">0</span>)</h3>
-        <div id="reviews-list"></div>
-      </div>
-    </aside>
-  </div>
+        <button class="card musium" type="button" onclick="location.href='/map.html?place=tel-aviv-museum'">
+            <img class="card-img" src="musium.jpeg" alt="מוזיאון תל אביב לאמנות">
+            <p class="topic">מוזיאונים</p>
+            <h3>מוזיאון תל אביב לאמנות</h3>
+            <p>שאול המלך 27, תל אביב</p>
+            <p>4.3 ★★★★ (3 ביקורות)</p>
+            <div class="badges">
+                <span>שמיעה 4.0★</span>
+                <span>ראייה 4.0★</span>
+                <span>כיסא גלגלים 5.0★</span>
+            </div>
+        </button>
 
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="script.js"></script>
+        <button class="card theather" type="button" onclick="location.href='/map.html?place=habima'">
+            <img class="card-img" src="Bima.jpg" alt="הבימה">
+            <p class="topic">תיאטרונים</p>
+            <h3>הבימה</h3>
+            <p>שדרות תרס"ט 2, תל אביב</p>
+            <p>4.3 ★★ (2 ביקורות)</p>
+            <div class="badges">
+                <span>שמיעה 4.0★</span>
+                <span>ראייה 4.0★</span>
+                <span>כיסא גלגלים 5.0★</span>
+            </div>
+        </button>
+    </div>
+</section>
 
+<!-- אזור חיפוש לפי מוגבלויות -->
+<section id="accessibility-search">
+
+    <h2>מכירים מקום שמתאים לכם?</h2>
+
+    <p>
+        בחרו מוגבלות והתחילו לחפש מקומות
+        שמתאימים לצרכים שלכם.
+    </p>
+
+    <a href="/search.html">בחרו מוגבלות והתחילו לחפש ←</a>
+
+</section>
 </body>
-</html>
